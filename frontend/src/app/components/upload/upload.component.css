@@ -1,0 +1,208 @@
+/*================= STUDIO INTERFACE MAIN FRAME SURFACE =================*/
+.moctale-studio-container {
+  background-color: #000000;
+  min-height: 100vh;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= THE STICKY STUDIO NAVIGATION LAYER ================= */
+.studio-navbar {
+  height: 70px;
+  background-color: #080808;
+  border-bottom: 1px solid #151515;
+  width: 100%;
+}
+
+.brand-logo {
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.studio-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #8b2fdf;
+  border: 1px solid rgba(139, 47, 223, 0.3);
+  padding: 1px 6px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+}
+
+.btn-back-dashboard {
+  background: transparent;
+  color: #94a3b8;
+  border: 1px solid #1f2937;
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-back-dashboard:hover {
+  color: #ffffff;
+  border-color: #4b5563;
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.avatar-circle {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, #8b2fdf, #4a148c);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+/* ================= CENTRAL CARD CONTENT BOX MOCK DESK ================= */
+.studio-workspace {
+  flex-grow: 1;
+  padding: 40px 20px;
+  background: radial-gradient(circle at center, rgba(139, 47, 223, 0.05) 0%, transparent 75%);
+}
+
+.studio-card-wrapper {
+  background-color: #080808;
+  border: 1px solid #151515;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 540px;
+  padding: 2.5rem;
+}
+
+/* ================= INTERACTIVE COMPONENT DROPZONE ================= */
+.dropzone-area-wrapper {
+  border: 2px dashed #27272a;
+  background-color: #030303;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.dropzone-area-wrapper:hover {
+  border-color: #8b2fdf;
+  background-color: rgba(139, 47, 223, 0.02);
+}
+
+.dropzone-area-wrapper.drag-over-active {
+  border-color: #10b981;
+  background-color: rgba(16, 185, 129, 0.04);
+  transform: scale(0.98);
+}
+
+.icon-cloud-pulse i {
+  font-size: 3rem;
+  display: inline-block;
+  animation: floatCloud 2.5s ease-in-out infinite;
+}
+
+.icon-file-success i {
+  font-size: 3rem;
+  filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.3));
+}
+
+.text-purple-accent { color: #8b2fdf; }
+
+/* ================= ACTION PIPELINE SUBMIT SWITCH CONTROLS ================= */
+.btn-studio-action {
+  padding: 12px;
+  border: none;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.btn-purple {
+  background-color: #8b2fdf;
+  color: #ffffff;
+}
+
+.btn-purple:hover:not(:disabled) {
+  background-color: #7622c4;
+  box-shadow: 0 4px 15px rgba(139, 47, 223, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-purple:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ================= PROGRESS METRIC ANIMATION BARS ================= */
+.processing-status-wrapper {
+  background-color: #030303;
+  border: 1px solid #151515;
+  border-radius: 12px;
+}
+
+.studio-progress-track {
+  width: 100%; height: 6px;
+  background-color: #18181b;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.studio-progress-bar {
+  height: 100%;
+  width: 0;
+  background-color: #8b2fdf;
+  border-radius: 3px;
+  transition: width 0.5s ease-out;
+}
+
+.studio-progress-bar.step-uploading {
+  width: 45%;
+  background: linear-gradient(90deg, #8b2fdf, #a855f7);
+}
+
+.studio-progress-bar.step-analyzing {
+  width: 85%;
+  background: linear-gradient(90deg, #a855f7, #10b981);
+  animation: pulseAnalysis 1.5s ease-in-out infinite alternate;
+}
+
+/* ================= FEEDBACK NOTIFICATION NOTICES ================= */
+.alert-status {
+  background-color: #0f172a;
+  color: #38bdf8;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+
+.alert-error {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+
+/* ================= TRANSITION LIFT ANIMATIONS ================= */
+.hero-fade-in {
+  animation: studioEntrance 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes floatCloud {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pulseAnalysis {
+  from { opacity: 0.8; }
+  to { opacity: 1; filter: brightness(1.2); }
+}
+
+@keyframes studioEntrance {
+  from { opacity: 0; transform: translateY(15px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

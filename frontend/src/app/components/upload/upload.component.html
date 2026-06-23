@@ -1,0 +1,93 @@
+<div class="moctale-studio-container">
+  
+  <nav class="studio-navbar d-flex align-items-center justify-content-between px-4 px-md-5">
+    <div class="brand-cluster d-flex align-items-center gap-2" routerLink="/home" style="cursor: pointer;">
+      <span class="brand-logo">SENTALE</span> 
+      <span class="studio-tag">STUDIO</span>
+    </div>
+    
+    <div class="navbar-actions d-flex align-items-center gap-3">
+      <button class="btn-back-dashboard" routerLink="/home">
+        <i class="bi bi-grid-1x2 me-2"></i>Dashboard
+      </button>
+      <div class="user-profile-portal">
+        <div class="avatar-circle">M</div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="studio-workspace d-flex align-items-center justify-content-center">
+    <div class="studio-card-wrapper shadow-lg hero-fade-in">
+      
+      <div class="card-header-block text-center mb-4">
+        <h3 class="fw-bold text-white mb-1">Upload Media Track</h3>
+        <p class="text-secondary small">Select or drop a video file to initiate speaker mapping and sentiment models.</p>
+      </div>
+
+      @if (statusMessage) {
+        <div class="alert alert-status text-center py-2 mb-3">
+          <i class="bi bi-info-circle me-2"></i>{{ statusMessage }}
+        </div>
+      }
+      @if (errorMessage) {
+        <div class="alert alert-error text-center py-2 mb-3">
+          <i class="bi bi-exclamation-triangle me-2"></i>{{ errorMessage }}
+        </div>
+      }
+
+      <div class="dropzone-area-wrapper"
+           [class.drag-over-active]="isDragOver"
+           (dragover)="onDragOver($event)"
+           (dragleave)="onDragLeave()"
+           (drop)="onFileDrop($event)"
+           (click)="fileInput.click()">
+        
+        <input type="file" 
+               #fileInput 
+               (change)="onFileSelected($event)" 
+               accept="video/mp4,video/x-m4v,video/*" 
+               style="display: none;">
+
+        <div class="dropzone-interior-content text-center py-4">
+          @if (!selectedFile) {
+            <div class="icon-cloud-pulse mb-3">
+              <i class="bi bi-cloud-arrow-up text-purple-accent"></i>
+            </div>
+            <h5 class="text-white fw-semibold mb-1">Drag and drop your video file here</h5>
+            <p class="text-secondary small mb-0">or click to browse local folders (.mp4 formats preferred)</p>
+          } @else {
+            <div class="icon-file-success mb-3">
+              <i class="bi bi-file-earmark-play-fill text-success"></i>
+            </div>
+            <h5 class="text-white fw-semibold text-truncate px-3 mb-1">{{ selectedFile.name }}</h5>
+            <p class="text-purple-accent small mb-0">Size: {{ (selectedFile.size / 1024 / 1024) | number:'1.1-2' }} MB</p>
+          }
+        </div>
+      </div>
+
+      <div class="action-footer-block mt-4">
+        @if (currentStep === 'idle') {
+          <button class="btn-studio-action btn-purple w-100" 
+                  [disabled]="!selectedFile" 
+                  (click)="startUploadAndAnalysisPipeline()">
+            <i class="bi bi-cpu-fill me-2"></i>Upload & Analyze
+          </button>
+        } @else {
+          <div class="processing-status-wrapper p-3 d-flex align-items-center gap-3">
+            <div class="spinner-border text-purple-accent" role="status" style="width: 1.5rem; height: 1.5rem;"></div>
+            <div class="flex-grow-1">
+              <div class="d-flex justify-content-between small fw-bold mb-1">
+                <span class="text-white text-uppercase">{{ currentStep }}...</span>
+                <span class="text-purple-accent">Processing</span>
+              </div>
+              <div class="studio-progress-track">
+                <div class="studio-progress-bar" [ngClass]="{'step-uploading': currentStep === 'uploading', 'step-analyzing': currentStep === 'analyzing'}"></div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+    </div>
+  </main>
+</div>

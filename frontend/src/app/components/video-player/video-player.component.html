@@ -1,0 +1,19 @@
+<p>video-player works!</p>
+<div class="container mt-4">
+  <div class="video-wrapper position-relative d-inline-block shadow rounded overflow-hidden">
+    <video #player (timeupdate)="onTimeUpdate($event)" controls width="100%">
+       <source [src]="videoUrl" type="video/mp4">
+   </video>
+
+    <div class="caption-overlay w-100 text-center" *ngIf="activeCaption">
+      <div class="mb-2">
+        <span class="badge" [ngClass]="activeCaption.speaker === 'Speaker 0' ? 'bg-danger' : 'bg-primary'">
+          {{ activeCaption.speaker }} | {{ activeCaption.sentiment }}
+        </span>
+      </div>
+      <p class="caption-text px-3 py-2">
+        {{ activeCaption.text }}
+      </p>
+    </div>
+  </div>
+</div>

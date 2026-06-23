@@ -1,0 +1,41 @@
+/* video-player.component.css */
+.video-wrapper {
+  background-color: #000;
+  border-radius: 12px; /* YouTube's modern rounded corners */
+  max-height: 500px; /* Constrains the height so it's not full-screen */
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+video {
+  max-height: 500px; /* Ensures the video itself doesn't stretch too much */
+  width: 100%;
+  object-fit: contain;
+}
+
+/* Captions: Black box with white text like real YT */
+.caption-overlay {
+  position: absolute;
+  bottom: 12%; /* Moves it slightly up from the controls */
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.caption-text {
+  background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent black */
+  color: #fff;
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 1.1rem;
+  border-radius: 2px;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.badge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}

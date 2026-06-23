@@ -1,0 +1,145 @@
+<div class="auth-page-container">
+  
+  <div class="gallery-panel-fullscreen">
+    <div class="poster-grid-overlay"></div>
+    <div class="marquee-center-container">
+      <div class="poster-split-marquee">
+        
+        <div class="marquee-column column-up">
+          @for (poster of column1Posters; track poster.url + $index) {
+            <div class="poster-card"><img [src]="poster.url" alt="Poster Layer"></div>
+          }
+        </div>
+
+        <div class="marquee-column column-down">
+          @for (poster of column2Posters; track poster.url + $index) {
+            <div class="poster-card"><img [src]="poster.url" alt="Poster Layer"></div>
+          }
+        </div>
+
+        <div class="marquee-column column-up">
+          @for (poster of column3Posters; track poster.url + $index) {
+            <div class="poster-card"><img [src]="poster.url" alt="Poster Layer"></div>
+          }
+        </div>
+
+        <div class="marquee-column column-down">
+          @for (poster of column4Posters; track poster.url + $index) {
+            <div class="poster-card"><img [src]="poster.url" alt="Poster Layer"></div>
+          }
+        </div>
+
+        <div class="marquee-column column-up">
+          @for (poster of column5Posters; track poster.url + $index) {
+            <div class="poster-card"><img [src]="poster.url" alt="Poster Layer"></div>
+          }
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-panel-floating">
+    <h2 class="moctale-logo" routerLink="/land" style="cursor: pointer;">SENTALE</h2>
+
+    <div class="auth-card-wrapper shadow-lg">
+      
+      @if (serverMessage) {
+        <div class="alert alert-success text-center py-2 mb-3" style="border-radius: 12px; font-size: 0.85rem; background-color: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0;">
+          {{ serverMessage }}
+        </div>
+      }
+      @if (errorMessage) {
+        <div class="alert alert-danger text-center py-2 mb-3" style="border-radius: 12px; font-size: 0.85rem; background-color: #fef2f2; color: #991b1b; border: 1px solid #fca5a5;">
+          {{ errorMessage }}
+        </div>
+      }
+
+      @if (isSignUpMode) {
+        
+        @if (!isOtpMode) {
+          <h3 class="card-title text-center">Sign Up</h3>
+          
+          <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()" class="mt-4">
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label-custom">First Name</label>
+                <input type="text" formControlName="firstName" class="form-control-custom" placeholder="First name">
+              </div>
+              <div class="col-6">
+                <label class="form-label-custom">Last Name</label>
+                <input type="text" formControlName="lastName" class="form-control-custom" placeholder="Last name">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label-custom">Email Address</label>
+              <input type="email" formControlName="email" class="form-control-custom" placeholder="name@example.com">
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label-custom">Password</label>
+              <div class="password-wrapper">
+                <input [type]="showPassword ? 'text' : 'password'" formControlName="password" class="form-control-custom" placeholder="Minimum 6 characters">
+                <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'" (click)="togglePasswordVisibility()"></i>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-auth-submit btn-purple" [disabled]="!signUpForm.valid">Send Code</button>
+          </form>
+        } @else {
+          <h3 class="card-title text-center">Verify Email</h3>
+          <p class="text-muted text-center mt-1" style="font-size: 0.8rem; color: #64748b;">
+            We have sent a 6-digit access pin to your email address.
+          </p>
+          
+          <form [formGroup]="otpForm" (ngSubmit)="onVerifyOtp()" class="mt-4">
+            <div class="mb-4">
+              <label class="form-label-custom text-center d-block">Enter Verification PIN</label>
+              <input type="text" formControlName="otp" maxlength="6" class="form-control-custom text-center" placeholder="000000" style="letter-spacing: 8px; font-weight: 700; font-size: 1.25rem;">
+              @if (otpForm.get('otp')?.touched && otpForm.get('otp')?.invalid) {
+                <div class="text-danger text-center mt-2" style="font-size: 0.8rem;">OTP code must be exactly 6 numeric characters.</div>
+              }
+            </div>
+
+            <button type="submit" class="btn-auth-submit btn-purple" [disabled]="!otpForm.valid">Confirm Account</button>
+            <button type="button" class="btn btn-link w-100 mt-2 text-decoration-none text-secondary btn-sm" (click)="isOtpMode = false">Back</button>
+          </form>
+        }
+        
+        <p class="toggle-mode-text text-center mt-4 mb-0">
+          Already have an account? <span (click)="toggleMode(false)">Login</span>
+        </p>
+
+      } @else {
+        <h3 class="card-title text-center mb-4">Login</h3>
+        
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          <div class="mb-3">
+            <label class="form-label-custom">Email Address</label>
+            <input type="email" formControlName="email" class="form-control-custom" placeholder="name@example.com">
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label-custom">Password</label>
+            <div class="password-wrapper">
+              <input [type]="showPassword ? 'text' : 'password'" formControlName="password" class="form-control-custom" placeholder="••••••••••••">
+              <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'" (click)="togglePasswordVisibility()"></i>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-auth-submit btn-purple" [disabled]="!loginForm.valid">Login</button>
+        </form>
+
+        <div class="text-center mt-3">
+          <a class="forgot-password-link d-block mb-3">Forgot Password?</a>
+          <p class="toggle-mode-text mb-0">
+            Don't have an account? <span (click)="toggleMode(true)">Sign Up</span>
+          </p>
+        </div>
+      }
+
+    </div>
+  </div>
+
+</div>

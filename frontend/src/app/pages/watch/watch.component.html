@@ -1,0 +1,185 @@
+<div class="page-wrapper">
+  
+  <nav class="studio-navbar d-flex align-items-center justify-content-between px-4 px-md-5">
+    <div class="brand-cluster d-flex align-items-center gap-2" routerLink="/home" style="cursor: pointer;">
+      <span class="brand-logo">SENTALE</span> 
+      <span class="studio-tag">WORKSPACE</span>
+    </div>
+    <div class="navbar-actions d-flex align-items-center gap-3">
+      <button class="btn-back-dashboard" routerLink="/home">
+        <i class="bi bi-grid-1x2 me-2"></i>Dashboard
+      </button>
+      <div class="user-profile-portal">
+        <div class="avatar-circle">M</div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="studio-watch-container container-fluid px-lg-5 py-4">
+    <div class="row g-4">
+      
+      <div class="col-xl-8 col-lg-7 col-12">
+        
+        <div class="video-wrapper shadow rounded-3 overflow-hidden position-relative" #videoContainer>
+          
+          <video #player [src]="videoUrl" (timeupdate)="onTimeUpdate($event)" controls controlsList="nofullscreen" width="100%">
+          </video>
+
+          <button class="custom-fullscreen-btn" (click)="toggleFullScreen()" title="Full screen">
+            <i class="bi" [ngClass]="isFullscreen ? 'bi-fullscreen-exit' : 'bi-fullscreen'"></i>
+          </button>
+          
+          <button class="watch-more-btn" (click)="toggleWatchMore()">
+             <i class="bi bi-collection-play me-2"></i>Watch More
+          </button>
+
+          @if (showWatchMoreOverlay) {
+            <div class="watch-more-overlay d-flex flex-column align-items-center justify-content-center">
+              <button class="close-overlay-btn" (click)="toggleWatchMore()">
+                <i class="bi bi-x-lg"></i>
+              </button>
+              
+              <h4 class="text-white fw-bold mb-4 tracking-wider">More Sessions</h4>
+              
+              <div class="d-flex flex-wrap justify-content-center gap-3 px-4 overlay-scroll-area">
+                @for (v of sideVideos; track v.id) {
+                  @if (v.id !== videoId) {
+                    <div class="watch-more-card" (click)="navigateToVideo(v.id)">
+                      <img [src]="'http://localhost:8080/api/videos/' + v.id + '/thumbnail'" 
+                           onerror="this.src='https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=250'">
+                      <p class="text-white small mt-2 mb-0 text-truncate text-center">Session ID #{{v.id}}</p>
+                    </div>
+                  }
+                }
+              </div>
+            </div>
+          }
+
+          <div class="sentiment-canvas-wrapper w-100">
+             <canvas #sentimentCanvas class="sentiment-canvas" (click)="onCanvasClick($event)"></canvas>
+          </div>
+          
+          @if (activeCaption) {
+            <div class="caption-overlay w-100 text-center" [class.caption-overlay-fs]="isFullscreen">
+              <div class="mb-2">
+                <span class="badge-sentiment-status" [ngClass]="{
+                  'badge-pos': activeCaption.sentiment === 'Positive' || activeCaption.sentiment === 'POSITIVE',
+                  'badge-neu': activeCaption.sentiment === 'Neutral' || activeCaption.sentiment === 'NEUTRAL',
+                  'badge-neg': activeCaption.sentiment === 'Negative' || activeCaption.sentiment === 'NEGATIVE'
+                }">
+                  {{ activeCaption.speaker }} | {{ activeCaption.sentiment }}
+                </span>
+              </div>
+              <p class="caption-text px-3 py-2">{{ activeCaption.text }}</p>
+            </div>
+          }
+        </div>
+
+        <div class="video-meta-block mt-4">
+          <h2 class="fw-bold text-white fs-4 mb-2">Session ID #{{ videoId }} - AI Video Session Analysis</h2>
+          <div class="d-flex align-items-center gap-3 text-secondary small pb-3 border-bottom border-dark opacity-75">
+            <span>Processed via Neural Diarization V3</span>
+            <span>•</span>
+            <span>Speaker Mapping Enabled</span>
+          </div>
+        </div>
+
+        <div class="analytics-shelf-block row mt-2 g-4">
+          <div class="col-md-7 col-12">
+            <div class="analysis-graph-card p-4">
+              <h6 class="text-secondary small fw-bold text-uppercase letter-spacing-wide mb-4">Timeline Analytics Track</h6>
+              <div class="dynamic-graph-display position-relative mt-2">
+                @for (track of speakerTracks; track track.speaker) {
+                  <div class="speaker-track-row d-flex align-items-center mb-3">
+                     <div class="speaker-label text-secondary small fw-bold text-truncate me-3" style="width: 80px;">
+                        {{ track.speaker }}
+                     </div>
+                     <div class="timeline-container position-relative flex-grow-1" style="height: 24px; background-color: rgba(255,255,255,0.02); border-radius: 4px;">
+                        <div class="graph-horizontal-base-line" style="bottom: 0;"></div>
+                        @for (block of track.blocks; track block.id) {
+                           <div class="timeline-block-node position-absolute" 
+                                [style.left]="block.left" 
+                                [style.width]="block.width"
+                                [ngClass]="{
+                                  'node-pos': block.sentiment === 'Positive' || block.sentiment === 'POSITIVE',
+                                  'node-neu': block.sentiment === 'Neutral' || block.sentiment === 'NEUTRAL',
+                                  'node-neg': block.sentiment === 'Negative' || block.sentiment === 'NEGATIVE'
+                                }"
+                                [title]="block.text + ' (' + block.sentiment + ')'"
+                                (click)="seekTo(block.startTime)">
+                           </div>
+                        }
+                     </div>
+                  </div>
+                }
+
+                @if (speakerTracks.length === 0) {
+                   <div class="text-center text-muted small py-4">Loading timeline data...</div>
+                }
+
+                @if (videoDuration > 0) {
+                  <div class="graph-timeline-labels d-flex justify-content-between text-muted mt-2 ps-[80px]">
+                    <span>0:00</span>
+                    <span>{{ formatTime(videoDuration * 0.25) }}</span>
+                    <span>{{ formatTime(videoDuration * 0.5) }}</span>
+                    <span>{{ formatTime(videoDuration * 0.75) }}</span>
+                    <span>{{ formatTime(videoDuration) }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-5 col-12 d-flex flex-column justify-content-between">
+            <div class="sentiment-readout-card p-3 mb-3 flex-grow-1 d-flex flex-column justify-content-center">
+              <div class="d-flex justify-content-between align-items-center mb-1 px-1">
+                <span class="text-secondary tracking-wider fw-bold" style="font-size: 0.7rem;">SPEAKERS</span>
+                <span class="text-secondary tracking-wider fw-bold" style="font-size: 0.7rem;">SENTIMENT</span>
+              </div>
+              <div class="sentiment-pill-status py-2 px-3 mt-2 fw-semibold text-center">
+                High Energy / Positive
+              </div>
+            </div>
+            <button class="btn-generate-pdf-action w-100 py-3" (click)="onGenerateReport()">
+              <i class="bi bi-file-earmark-spreadsheet-fill me-2"></i>GENERATE CSV REPORT
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="col-xl-4 col-lg-5 col-12 ps-xl-4">
+        <h5 class="fw-bold text-white mb-3 side-panel-title letter-spacing-wide">RECENT WORKSPACE SESSIONS</h5>
+        <div class="recommendations-sidebar-list d-flex flex-column gap-3">
+          @for (v of sideVideos; track v.id) {
+            @if (v.id !== videoId) {
+              <div class="sidebar-recommendation-card d-flex gap-3 p-2" [routerLink]="['/watch', v.id]">
+                <div class="sidebar-thumbnail-box position-relative flex-shrink-0">
+                  <img [src]="'http://localhost:8080/api/videos/' + v.id + '/thumbnail'" 
+                       onerror="this.src='https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=250'">
+                  <div class="sidebar-duration-tag">0:21</div>
+                </div>
+                <div class="sidebar-details-box flex-grow-1 min-width-0 d-flex flex-column justify-content-between py-1">
+                  <h6 class="text-white small fw-bold mb-1 text-truncate-2">
+                    Session ID #{{ v.id }} - Emotion Track Mapping
+                  </h6>
+                  <div class="d-flex align-items-center gap-2 mt-1">
+                    <span class="status-dot-indicator" [ngClass]="{
+                      'bg-success shadow-glow-success': v.videoStatus === 'COMPLETED',
+                      'bg-warning shadow-glow-warning': v.videoStatus === 'PROCESSING',
+                      'bg-danger shadow-glow-danger': v.videoStatus === 'FAILED'
+                    }"></span>
+                    <p class="text-secondary text-uppercase mb-0" style="font-size: 0.65rem; font-weight: 700;">
+                      {{ v.videoStatus }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            }
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

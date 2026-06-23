@@ -1,0 +1,95 @@
+<div class="moctale-dashboard-container">
+  
+  <nav class="dashboard-navbar d-flex align-items-center justify-content-between">
+    <div class="brand-logo" routerLink="/land">SENTALE <span class="app-tag">WORKSPACE</span></div>
+    
+    <div class="navbar-actions d-flex align-items-center gap-3">
+      <button class="btn-create-action" routerLink="/upload">
+        <i class="bi bi-plus-lg me-2"></i>New Analysis
+      </button>
+      
+      <div class="user-profile-portal">
+        <div class="avatar-circle">M</div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="dashboard-hero-shelf">
+    <div class="shelf-glow-overlay"></div>
+    <div class="container-fluid px-lg-5 shelf-content hero-fade-in">
+      <span class="workspace-subtitle">SENTALE ENGINE STATUS: ACTIVE</span>
+      <h1 class="display-4 fw-bold text-white mt-1 mb-2">Workspace Dashboard</h1>
+      <p class="text-secondary mb-0">Orchestrate localized speaker mappings, emotional spectrum tracking, and raw media transcription workflows.</p>
+    </div>
+  </header>
+
+  <main class="container-fluid px-lg-5 pb-5 main-workspace-content">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <h3 class="fw-bold text-white mb-0">Recent Analysis Sessions</h3>
+       <span class="session-count-badge">{{ videos.length }} total</span>
+      </div>
+      <div class="flex-grow-1 ms-4 border-bottom border-secondary opacity-25 d-none d-md-block"></div>
+    </div>
+
+    @if (videos && videos.length === 0) {
+      <div class="empty-workspace-card text-center py-5">
+        <i class="bi bi-cloud-arrow-up display-3 text-secondary opacity-50 mb-3 d-block"></i>
+        <h5 class="text-white fw-bold">No active analysis tracks found</h5>
+        <p class="text-secondary small mb-4">Upload an audio or video file to start tracking emotional spectrum values.</p>
+        <button class="btn btn-purple-sm" routerLink="/upload">Upload First Video</button>
+      </div>
+    } @else {
+      <div class="row g-4">
+        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12" *ngFor="let v of videos">
+          
+          <div class="video-card h-100" [routerLink]="['/watch', v.id]">
+            
+            <div class="thumbnail-wrapper">
+              <img [src]="'http://localhost:8080/api/videos/' + v.id + '/thumbnail'" 
+                   onerror="this.src='https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=400'"
+                   class="img-fluid" 
+                   alt="Video Analysis Frame">
+              <div class="play-hint">
+                <i class="bi bi-cpu-fill"></i>
+              </div>
+            </div>
+
+            <div class="card-body p-3">
+              <div class="d-flex align-items-start">
+                <div class="me-3">
+                  <div class="avatar-state-ring" [ngClass]="{
+                    'border-success': v.videoStatus === 'COMPLETED',
+                    'border-warning': v.videoStatus === 'PROCESSING',
+                    'border-danger': v.videoStatus === 'FAILED'
+                  }">
+                    <i class="bi" [ngClass]="{
+                      'bi-check2-circle text-success': v.videoStatus === 'COMPLETED',
+                      'bi-hourglass-split text-warning': v.videoStatus === 'PROCESSING',
+                      'bi-exclamation-triangle text-danger': v.videoStatus === 'FAILED'
+                    }"></i>
+                  </div>
+                </div>
+                
+                <div class="flex-grow-1 min-width-0">
+                  <h6 class="fw-bold mb-1 text-white text-truncate-2">
+                    Session ID #{{ v.id }} - Emotion Track
+                  </h6>
+                  <div class="d-flex align-items-center gap-2 mt-2">
+                    <span class="status-indicator-dot" [ngClass]="{
+                      'bg-success shadow-success': v.videoStatus === 'COMPLETED',
+                      'bg-warning shadow-warning': v.videoStatus === 'PROCESSING',
+                      'bg-danger shadow-danger': v.videoStatus === 'FAILED'
+                    }"></span>
+                    <p class="status-text-label mb-0 text-uppercase">{{ v.videoStatus }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    }
+  </main>
+</div>

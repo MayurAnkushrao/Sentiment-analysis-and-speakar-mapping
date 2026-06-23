@@ -1,0 +1,203 @@
+/* ================= WORKSPACE SURFACE INITIALIZATION ================= */
+.moctale-dashboard-container {
+  background-color: #000000;
+  min-height: 100vh;
+  color: #ffffff;
+}
+
+/* ================= INTERNAL APPLICATION WORKSPACE NAVBAR ================= */
+.dashboard-navbar {
+  height: 70px;
+  padding: 0 4%;
+  background-color: #080808;
+  border-bottom: 1px solid #151515;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand-logo {
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  cursor: pointer;
+}
+
+.app-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #8b2fdf;
+  border: 1px solid rgba(139, 47, 223, 0.3);
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-left: 5px;
+  letter-spacing: normal;
+  vertical-align: middle;
+}
+
+.btn-create-action {
+  background-color: #8b2fdf;
+  color: #ffffff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-create-action:hover {
+  background-color: #7622c4;
+  box-shadow: 0 4px 12px rgba(139, 47, 223, 0.35);
+}
+
+/* ================= HERO BACKDROP COMPONENT SHELF ================= */
+.dashboard-hero-shelf {
+  position: relative;
+  background-color: #050505;
+  padding: 50px 4%;
+  border-bottom: 1px solid #111111;
+  overflow: hidden;
+}
+
+.shelf-glow-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 10% -20%, rgba(139, 47, 223, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.workspace-subtitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #8b2fdf;
+  letter-spacing: 1.5px;
+}
+
+/* ================= GRID LISTING SHEETS ================= */
+.main-workspace-content {
+  padding-top: 40px;
+}
+
+.session-count-badge {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  background-color: #0f172a;
+  border: 1px solid #1e293b;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-weight: 500;
+}
+
+/* ================= BOUNCY LIQUID MODEL VIDEO CARDS ================= */
+.video-card {
+  background: #080808;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid #151515;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              box-shadow 0.4s ease, 
+              border-color 0.4s ease;
+}
+
+.video-card:hover {
+  transform: scale(1.03) translateY(-8px);
+  box-shadow: 0 20px 40px rgba(139, 47, 223, 0.25);
+  border-color: #8b2fdf;
+}
+
+.thumbnail-wrapper {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+  overflow: hidden;
+}
+
+.thumbnail-wrapper img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: filter 0.35s ease;
+}
+
+.video-card:hover img {
+  filter: brightness(1.15) contrast(1.05);
+}
+
+.play-hint {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.video-card:hover .play-hint { opacity: 1; }
+.play-hint i { font-size: 2.2rem; color: #ffffff; }
+
+/* ================= PIPELINE METRIC BADGES ================= */
+.avatar-state-ring {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background-color: #111111;
+  border: 2px solid #222222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.status-indicator-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+}
+
+.status-text-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+}
+
+/* Pipeline Context State Color Profiles */
+.shadow-success { box-shadow: 0 0 10px #10b981; }
+.shadow-warning { box-shadow: 0 0 10px #f59e0b; }
+.shadow-danger { box-shadow: 0 0 10px #ef4444; }
+
+/* ================= ZERO STATE LAYOUT CARD ================= */
+.empty-workspace-card {
+  background-color: #050505;
+  border: 1px dashed #222222;
+  border-radius: 20px;
+  margin: 20px 0;
+}
+
+.btn-purple-sm {
+  background-color: #8b2fdf;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 20px;
+  border-radius: 50px;
+  border: none;
+}
+
+.text-truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;  
+  overflow: hidden;
+}
+
+/* ================= ENGINES KEYFRAME ANIMATIONS ================= */
+.hero-fade-in {
+  animation: cubicFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cubicFadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

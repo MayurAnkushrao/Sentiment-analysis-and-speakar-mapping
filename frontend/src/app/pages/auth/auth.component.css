@@ -1,0 +1,275 @@
+.auth-page-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background-color: #000000;
+  overflow-y: auto;
+  z-index: 9999;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ================= BACKGROUND FULLSCREEN BACKDROP WALL ================= */
+.gallery-panel-fullscreen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background-color: #080808;
+  z-index: 1;
+}
+
+/* Balanced ambient overlay gradient to maximize visibility across the screen */
+.poster-grid-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 75% 50%, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.65) 100%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.marquee-center-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.poster-split-marquee {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px; 
+  width: 120%; 
+  height: 150vh;
+  transform: rotate(-5deg) scale(1.1); 
+  opacity: 0.90; /* 👈 CHANGE THIS VALUE */
+  filter: brightness(1.4); /* 👈 ADD THIS LINE */
+  pointer-events: none;
+}
+
+/* =================FLEX MARQUEE TRACKS ================= */
+.marquee-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%; 
+  will-change: transform;
+}
+
+.column-up {
+  animation: scrollUpMarquee 16s linear infinite;
+}
+.column-down {
+  animation: scrollDownMarquee 16s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .column-up, .column-down {
+    animation-play-state: paused !important;
+  }
+}
+
+/* ================= KEYFRAMES ================= */
+@keyframes scrollUpMarquee {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes scrollDownMarquee {
+  0% { transform: translateY(-50%); }
+  100% { transform: translateY(0); }
+}
+
+/* ================= FIXED DIMENSION POSTER PROPORTIONS ================= */
+.poster-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  flex-shrink: 0;      
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  opacity: 0.9;
+  background-color: #111;
+}
+
+.poster-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ================= FLOATING FOREGROUND CONTROL LAYER ================= */
+.auth-panel-floating {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end; /* 👈 Changed from 'center' to push everything to the right panel */
+  padding: 2.5rem 8%;    /* 👈 Adjusted padding to anchor it elegantly from the right edge */
+}
+
+.moctale-logo {
+  font-weight: 900;
+  letter-spacing: 5px;
+  color: #ffffff;
+  font-size: 2.25rem;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+  text-align: center;
+  width: 100%;
+  max-width: 420px; /* Perfectly centers logo text with the width of the card below it */
+}
+
+.auth-card-wrapper {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 420px;
+  padding: 2.75rem 2.25rem;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.75);
+}
+
+.card-title {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #111111;
+  letter-spacing: -0.5px;
+}
+
+.form-label-custom {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: #444444;
+  display: block;
+}
+
+.form-control-custom {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  border-radius: 12px;
+  color: #1a1a1a;
+  font-size: 0.95rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-control-custom:focus {
+  outline: none;
+  border-color: #8b2fdf;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(139, 47, 223, 0.15);
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper i {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #64748b;
+  font-size: 1.1rem;
+}
+
+.strength-bar-placeholder {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-top: 0.35rem;
+}
+
+.cloudflare-stub {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+}
+
+.stub-text {
+  color: #334155;
+  font-weight: 500;
+}
+
+.btn-auth-submit {
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-purple {
+  background-color: #8b2fdf;
+  color: #ffffff;
+}
+
+.btn-purple:hover:not(:disabled) {
+  background-color: #7622c4;
+  box-shadow: 0 4px 15px rgba(139, 47, 223, 0.35);
+}
+
+.btn-auth-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.forgot-password-link {
+  color: #64748b;
+  font-size: 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.forgot-password-link:hover {
+  color: #8b2fdf;
+}
+
+.toggle-mode-text {
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+.toggle-mode-text span {
+  color: #8b2fdf;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle-mode-text span:hover {
+  text-decoration: underline;
+}
+
+/* ================= RESPONSIVE LAYOUT BREAKPOINTS ================= */
+@media (max-width: 991.98px) {
+  .poster-split-marquee {
+    grid-template-columns: repeat(3, 1fr);
+    width: 130%;
+  }
+  .auth-panel-floating {
+    align-items: center; /* Snaps cleanly back to center on small laptop screens/tablets */
+    padding: 2.5rem 1.5rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .poster-split-marquee {
+    grid-template-columns: repeat(2, 1fr);
+    width: 140%;
+    opacity: 0.3; /* Lowers background contrast on mobile so text remains readable */
+  }
+}
