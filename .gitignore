@@ -1,0 +1,17 @@
+# Angular
+**/node_modules/
+**/.angular/
+**/dist/
+
+# Spring Boot
+**/target/
+**/.gradle/
+**/build/
+**/.idea/
+**/*.class
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/.venv/
+**/venv/
